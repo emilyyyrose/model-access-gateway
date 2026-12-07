@@ -285,7 +285,7 @@ public class Gateway {
     // decoded value by SECONDS_PER_WINDOW. Bound socket inactivity to 3 seconds.
     //
     private static long currentWindow() throws IOException {
-        try (var socket = new Socket("127.0.0.1", 21037)) {
+        try (var socket = new Socket(BACKEND_HOST, TIME_PORT)) {
             socket.setSoTimeout(3000);
 
             InputStream input = socket.getInputStream();
@@ -312,7 +312,7 @@ public class Gateway {
     // malformed records.
     //
     private static Tier lookupTier(String userId) throws IOException {
-        try (var socket = new Socket("127.0.0.1", 21043)) {
+        try (var socket = new Socket(BACKEND_HOST, WHOIS_PORT)) {
             socket.setSoTimeout(3000);
 
             // Sending a Request
@@ -367,7 +367,7 @@ public class Gateway {
     // and do not use GET plus SET.
     //
     private static long increment(String key) throws IOException {
-        try (var socket = new Socket("127.0.0.1", 21379)) {
+        try (var socket = new Socket(BACKEND_HOST, TIME_PORT)) {
             socket.setSoTimeout(3000);
             
             // Construct the RESP command.
